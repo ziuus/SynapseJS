@@ -46,11 +46,23 @@ const result = await agent.run([
 
 ### 1. Install
 
+If a registry release is available, install it with `npm install @synapsenodes/core`. To try an unpublished revision, build and pack the core directly from this repository instead:
+
 ```bash
-npm install @synapsenodes/core
-# or
-pnpm add @synapsenodes/core
+git clone https://github.com/ziuus/SynapseJS.git
+cd SynapseJS
+npm ci --workspace @synapsenodes/core --include-workspace-root=false --ignore-scripts
+npm run build --workspace @synapsenodes/core
+npm pack --workspace @synapsenodes/core --ignore-scripts
 ```
+
+Then, from your existing React project, install the resulting archive using its absolute path (the filename includes the current version):
+
+```bash
+npm install /absolute/path/to/SynapseJS/synapsenodes-core-0.3.0.tgz
+```
+
+This uses the locally built client/server exports without a registry release of SynapseJS. No provider key is required to install or import the client hooks. A real server-side agent request still requires its own configured provider.
 
 ### 2. Create an Agent (backend — Next.js API route)
 

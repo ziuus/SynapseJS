@@ -4,9 +4,15 @@ The AI Runtime Layer for Frontend Applications. SynapseJS bridges your LLM (Groq
 
 ## Installation
 
+Use `npm install @synapsenodes/core` when a registry release is available. For an unpublished revision, clone [SynapseJS](https://github.com/ziuus/SynapseJS) and run the following commands from its repository root:
+
 ```bash
-npm install @synapsenodes/core
+npm ci --workspace @synapsenodes/core --include-workspace-root=false --ignore-scripts
+npm run build --workspace @synapsenodes/core
+npm pack --workspace @synapsenodes/core --ignore-scripts
 ```
+
+Install the resulting `synapsenodes-core-0.3.0.tgz` archive from its absolute path in your React project. Build before packing so all declaration files and both CJS/ESM exports are included.
 
 ## Features
 
