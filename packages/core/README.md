@@ -12,7 +12,9 @@ npm run build --workspace @synapsenodes/core
 npm pack --workspace @synapsenodes/core --ignore-scripts
 ```
 
-Install the resulting `synapsenodes-core-0.3.0.tgz` archive from its absolute path in your React project. Build before packing so all declaration files and both CJS/ESM exports are included.
+Install the resulting `synapsenodes-core-0.3.0.tgz` archive from its absolute path in your React project. Build before packing so all declaration files and both CJS/ESM exports are included. The root and `/client` subpath expose named ESM imports and CommonJS exports with matching declaration formats. Use named ESM imports or CommonJS `require`/named imports, not default imports.
+
+After the locked workspace install, run `npm run test:package-exports --workspace @synapsenodes/core` to build, pack and verify strict NodeNext ESM/CJS consumers with an independent offline install. This uses the existing npm dependency cache; it does not call an AI provider or publish anything.
 
 ## Features
 
